@@ -2,16 +2,84 @@
 
 Monitor de recursos para la terminal con el estilo de **lazydocker** y las dos vistas principales del **Administrador de tareas de Windows**: **Procesos** y **Rendimiento**.
 
-## Instalación (Ubuntu)
+## Instalación
+
+### Requisitos
+
+- Linux (probado en Ubuntu 24.04)
+- Python 3.9 o superior (Ubuntu ya lo trae: `python3 --version`)
+- Una terminal con colores y fuente con caracteres Unicode (la de Ubuntu sirve)
+
+### Opción 1: con pipx (recomendada)
+
+`pipx` instala el programa en su propio entorno aislado y deja el comando `lazytask` disponible en cualquier terminal.
 
 ```bash
-sudo apt install pipx && pipx ensurepath
-pipx install ./lazytask            # desde esta carpeta
-pipx inject lazytask nvidia-ml-py  # opcional: si tienes GPU NVIDIA
+# 1. Instalar pipx (solo la primera vez)
+sudo apt update
+sudo apt install pipx
+pipx ensurepath
+# cierra y vuelve a abrir la terminal para que tome el nuevo PATH
+
+# 2. Instalar lazytask desde la carpeta del proyecto
+cd lazytask
+pipx install .
+
+# 3. (Opcional) Soporte completo para GPU NVIDIA
+pipx inject lazytask nvidia-ml-py
+
+# 4. Ejecutar
 lazytask
 ```
 
-Sin instalar: `python3 -m venv .venv && .venv/bin/pip install textual psutil && .venv/bin/python lazytask.py`
+Cuando el proyecto esté en GitHub, también se puede instalar directo desde ahí (cambia `USUARIO` por tu usuario):
+
+```bash
+pipx install git+https://github.com/USUARIO/lazytask.git
+```
+
+### Opción 2: sin instalar (entorno virtual)
+
+Útil para probarlo o modificar el código.
+
+```bash
+cd lazytask
+python3 -m venv .venv
+.venv/bin/pip install textual psutil
+.venv/bin/pip install nvidia-ml-py   # opcional, solo NVIDIA
+.venv/bin/python lazytask.py
+```
+
+### Ejecutar con sudo
+
+Para ver el uso de disco de procesos de otros usuarios o poder cerrarlos, hace falta root. `sudo` no ve los comandos instalados con pipx en tu usuario, así que pásale la ruta completa:
+
+```bash
+sudo "$(which lazytask)"
+```
+
+### Opciones de línea de comandos
+
+```bash
+lazytask -i 2      # actualizar cada 2 segundos (entre 0.5 y 5)
+lazytask --version
+```
+
+### Actualizar y desinstalar
+
+```bash
+cd lazytask && git pull      # si lo tienes clonado
+pipx install --force .       # reinstalar con los cambios
+
+pipx uninstall lazytask      # desinstalar
+```
+
+### Problemas comunes
+
+- **`error: externally-managed-environment` al usar `pip install`**: Ubuntu no permite instalar paquetes con pip en el Python del sistema. Usa pipx (opción 1) o un entorno virtual (opción 2).
+- **`lazytask: command not found` después de instalar**: ejecuta `pipx ensurepath` y abre una terminal nueva.
+- **No aparece la GPU NVIDIA**: comprueba que `nvidia-smi` funcione y ejecuta `pipx inject lazytask nvidia-ml-py`.
+- **Se ven cuadros en lugar de bordes o gráficos**: la fuente de la terminal no tiene esos caracteres. Usa una fuente como Ubuntu Mono, DejaVu Sans Mono o una Nerd Font.
 
 ## Vistas
 
