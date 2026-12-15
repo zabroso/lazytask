@@ -32,10 +32,10 @@ pipx inject lazytask nvidia-ml-py
 lazytask
 ```
 
-Cuando el proyecto esté en GitHub, también se puede instalar directo desde ahí (cambia `USUARIO` por tu usuario):
+Cuando el proyecto esté en GitHub, también se puede instalar directo desde ahí (cambia `zabroso` por tu usuario):
 
 ```bash
-pipx install git+https://github.com/USUARIO/lazytask.git
+pipx install git+https://github.com/zabroso/lazytask.git
 ```
 
 ### Opción 2: sin instalar (entorno virtual)
